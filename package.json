@@ -1,0 +1,14 @@
+{
+  "name": "terminal-notes",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LAN web terminal with per-tab notes. No runtime npm dependencies.",
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "scripts": {
+    "start": "./start.sh",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  }
+}

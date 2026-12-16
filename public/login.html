@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Terminal Notes — Unlock</title>
+  <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Terminal Notes</h1>
+    <p class="lead">Enter the server password to attach to the shells running on this machine.</p>
+    <!--ERROR-->
+    <form method="post" action="/login" autocomplete="current-password">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" autofocus>
+      <button type="submit">Unlock</button>
+    </form>
+  </main>
+</body>
+</html>

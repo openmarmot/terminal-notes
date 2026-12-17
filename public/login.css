@@ -1,0 +1,81 @@
+:root {
+  color-scheme: dark;
+  --bg: #141414;
+  --card: #1e1e1e;
+  --text: #e6e6e6;
+  --muted: #9a9a9a;
+  --line: #3a3a3a;
+  --danger: #f0a0a0;
+  --button: #2f2f2f;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.4 system-ui, sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(420px, 100%);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px 24px 22px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  font-weight: 650;
+}
+
+.lead {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+input {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: #141414;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+button {
+  margin-top: 14px;
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--button);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+}
+
+button:hover { background: #3a3a3a; }
+
+.error {
+  margin: 0 0 14px;
+  color: var(--danger);
+}

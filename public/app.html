@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Terminal Notes</title>
+  <link rel="icon" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="tabbar">
+      <div id="tabs" class="tabs" role="tablist" aria-label="Terminal tabs"></div>
+      <div class="tab-actions">
+        <button id="btn-new" type="button" title="New tab (Alt+Shift+T)">+</button>
+        <button id="btn-notes" type="button" title="Show or hide notes">Notes</button>
+      </div>
+    </header>
+    <div id="split" class="split">
+      <div id="term-wrap" class="term-wrap"></div>
+      <div id="sash" class="sash" role="separator" aria-orientation="vertical" aria-label="Resize notes"></div>
+      <aside id="notes-pane" class="notes-pane">
+        <div class="notes-head">Tab icon</div>
+        <div id="icon-grid" class="icon-grid" role="listbox" aria-label="Tab icon"></div>
+        <label for="custom-icon">Custom emoji</label>
+        <input id="custom-icon" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Paste an emoji">
+        <label for="notes">Notes</label>
+        <p class="hint">The first line shows when you hover the tab.</p>
+        <textarea id="notes" spellcheck="true" aria-label="Notes"></textarea>
+      </aside>
+    </div>
+    <footer class="status">
+      <span id="status-text">Connecting…</span>
+      <span class="spacer"></span>
+      <button id="btn-copy" type="button">Copy</button>
+      <button id="btn-paste" type="button">Paste</button>
+      <button id="btn-restart" type="button" title="Restart shell (Alt+Shift+R)">Restart</button>
+      <button id="btn-close" type="button" title="Close tab (Alt+Shift+W)">Close</button>
+      <button id="btn-save" type="button" title="Save notes (Alt+Shift+S)">Save</button>
+      <button id="btn-password" type="button">Password</button>
+      <button id="btn-help" type="button">Help</button>
+      <button id="btn-logout" type="button">Log out</button>
+    </footer>
+  </div>
+
+  <div id="menu" class="menu" hidden>
+    <button type="button" data-act="copy">Copy</button>
+    <button type="button" data-act="paste">Paste</button>
+    <button type="button" data-act="restart">Restart shell</button>
+  </div>
+
+  <dialog id="paste-dialog">
+    <form id="paste-form">
+      <h2>Paste into the terminal</h2>
+      <p class="hint">Plain HTTP cannot read the clipboard. Paste here, then send.</p>
+      <textarea id="paste-text" aria-label="Text to paste"></textarea>
+      <div class="dialog-row">
+        <button type="button" id="paste-cancel">Cancel</button>
+        <button type="submit">Send</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="copy-dialog">
+    <form id="copy-form">
+      <h2>Copy</h2>
+      <p class="hint">Select this text and copy it. The clipboard API needs HTTPS or localhost.</p>
+      <textarea id="copy-text" readonly aria-label="Selected terminal text"></textarea>
+      <div class="dialog-row">
+        <button type="button" id="copy-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="password-dialog">
+    <form id="password-form">
+      <h2>Change password</h2>
+      <label for="pw-current">Current password</label>
+      <input id="pw-current" type="password" autocomplete="current-password" required>
+      <label for="pw-next">New password</label>
+      <input id="pw-next" type="password" autocomplete="new-password" required minlength="8">
+      <label for="pw-confirm">Confirm new password</label>
+      <input id="pw-confirm" type="password" autocomplete="new-password" required minlength="8">
+      <p id="pw-error" class="error" role="alert"></p>
+      <div class="dialog-row">
+        <button type="button" id="pw-cancel">Cancel</button>
+        <button type="submit">Update</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="help-dialog">
+    <form id="help-form">
+      <h2>Shortcuts</h2>
+      <ul class="help-list">
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> new tab</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> close tab</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> restart shell (notes stay)</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd> jump to the icon field</li>
+        <li><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> save notes now</li>
+        <li><kbd>Alt</kbd>+<kbd>PageDown</kbd> / <kbd>PageUp</kbd> next / previous tab</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> copy selection</li>
+        <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> paste</li>
+        <li><kbd>Ctrl</kbd>+<kbd>C</kbd> interrupts the foreground process</li>
+      </ul>
+      <p class="hint">Browsers reserve some Ctrl+Shift shortcuts. The Alt+Shift versions are the reliable ones. Shells keep running if you close this page.</p>
+      <div class="dialog-row">
+        <button type="button" id="help-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="noscript">Terminal Notes needs JavaScript for the terminal view. The login page works without it.</p></noscript>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

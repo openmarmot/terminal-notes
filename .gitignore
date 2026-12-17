@@ -1,3 +1,23 @@
+# Secrets and local state.
+# The app writes these under ~/.config/terminal-notes/ (or --config-dir),
+# never inside the repository. These patterns are a backstop if a hash,
+# session, or TLS file is created in the working tree by mistake.
+auth.json
+session.json
+session.json.tmp
+session.json.*.tmp
+session.json.bak
+session.json.corrupt
+session.json.corrupt.*
+*.pem
+*.key
+*.crt
+*.cer
+*.cert
+*.p12
+*.pfx
+node_modules/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

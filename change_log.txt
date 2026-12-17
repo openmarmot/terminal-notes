@@ -1,0 +1,1 @@
+2026-12-16 — Replace the GTK3/VTE desktop app with a LAN TypeScript web app. Shells run in server-side PTYs and survive browser reload. A password is required. main.py and run.sh are removed; start with start.sh (Node >= 22.6, python3).

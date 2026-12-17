@@ -73,7 +73,7 @@ Browsers warn about a self-signed certificate until you accept it for that host.
 - Password checks use `crypto.timingSafeEqual` on the derived keys.
 - Five failed logins from one address start a backoff of 2s, 4s, 8s, … capped at 15 minutes. A locked-out attempt is rejected before the password is checked, including a correct password.
 - A successful login sets `tn_session`: random, `HttpOnly`, `SameSite=Strict`, `Path=/`, 12-hour absolute expiry, and `Secure` when TLS is on. Sessions live in server memory only.
-- State-changing requests must send an `Origin` whose host matches `Host` and whose scheme matches the server (http or https). Browsers do this on their own.
+- State-changing requests must send an `Origin` whose host matches `Host` and whose scheme matches the server (http or https). `Referrer-Policy` is `same-origin` so the login form still sends that `Origin`. `no-referrer` makes the browser send `Origin: null` on a form POST, and the check rejects it.
 - WebSocket upgrades need a valid session cookie **and** that same Origin check, so a page on another site cannot attach to your shell.
 - Logged-out requests get the login page and its stylesheet and icon. The app, xterm.js, and the WebSocket are refused.
 - Responses send `Content-Security-Policy` (`script-src 'self'`, no inline script), `frame-ancestors 'none'`, `X-Frame-Options: DENY`, and `X-Content-Type-Options: nosniff`. `style-src` allows inline style because xterm.js injects `<style>` elements for cell size and the scrollbar.

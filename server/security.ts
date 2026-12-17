@@ -21,8 +21,12 @@ export const SECURITY_HEADERS: Record<string, string> = {
   ].join("; "),
   "X-Frame-Options": "DENY",
   "X-Content-Type-Options": "nosniff",
-  "Referrer-Policy": "no-referrer",
   "X-DNS-Prefetch-Control": "off",
+  // same-origin, not no-referrer. The login form is a navigation, not a CORS
+  // fetch. no-referrer makes the browser send Origin: null on that POST, and
+  // the origin check then rejects a correct password. same-origin keeps the
+  // real Origin for a form on this host and still sends null cross-origin.
+  "Referrer-Policy": "same-origin",
   "Cache-Control": "no-store",
   "Cross-Origin-Resource-Policy": "same-origin",
   "Cross-Origin-Opener-Policy": "same-origin",

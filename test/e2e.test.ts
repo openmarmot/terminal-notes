@@ -46,6 +46,7 @@ describe("server", { concurrency: false }, () => {
       assert.equal(app.headers["x-frame-options"], "DENY");
       assert.match(String(app.headers["content-security-policy"]), /script-src 'self'/);
       assert.match(String(app.headers["content-security-policy"]), /frame-ancestors 'none'/);
+      assert.equal(app.headers["referrer-policy"], "same-origin");
 
       const loginPage = await request(port, { path: "/" });
       assert.equal(loginPage.status, 200);
